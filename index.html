@@ -1,0 +1,159 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="description" content="Shreesha N Achar — Computer Science and Engineering student portfolio.">
+  <title>Shreesha N Achar | Developer Portfolio</title>
+  <style>
+    :root {
+      --bg: #080d19; --panel: #101a2c; --panel2: #121f35; --text: #eef3ff;
+      --muted: #a7b4ca; --accent: #9b8cff; --cyan: #63d8e6; --line: rgba(183,199,230,.14);
+      --max: 1080px;
+    }
+    * { box-sizing: border-box; }
+    html { scroll-behavior: smooth; }
+    body {
+      margin: 0; color: var(--text); background:
+      radial-gradient(ellipse at 15% 0%, rgba(102,83,220,.19), transparent 38%),
+      radial-gradient(ellipse at 90% 20%, rgba(35,174,196,.10), transparent 30%), var(--bg);
+      font-family: Inter, ui-sans-serif, system-ui, -apple-system, Segoe UI, sans-serif;
+      line-height: 1.65;
+    }
+    a { color: inherit; text-decoration: none; }
+    .wrap { width: min(var(--max), calc(100% - 40px)); margin: auto; }
+    header { position: sticky; top: 0; z-index: 10; backdrop-filter: blur(16px); background: rgba(8,13,25,.82); border-bottom: 1px solid var(--line); }
+    nav { min-height: 70px; display:flex; align-items:center; justify-content:space-between; gap:20px; }
+    .brand { font-weight: 800; letter-spacing: -.04em; font-size: 1.1rem; }
+    .brand span { color: var(--accent); }
+    .navlinks { display:flex; gap:24px; color:var(--muted); font-size:.92rem; }
+    .navlinks a:hover, .textlink:hover { color:var(--cyan); }
+    .hero { padding: 104px 0 82px; display:grid; grid-template-columns: 1.35fr .65fr; gap:48px; align-items:center; }
+    .eyebrow { color:var(--cyan); text-transform:uppercase; letter-spacing:.16em; font-size:.75rem; font-weight:800; }
+    h1 { font-size: clamp(2.7rem, 7vw, 5.2rem); line-height:1.04; letter-spacing:-.065em; margin:18px 0; }
+    h1 .gradient { background:linear-gradient(100deg,#b7aaff,#6ee2e8); -webkit-background-clip:text; background-clip:text; color:transparent; }
+    .intro { color:var(--muted); font-size:1.12rem; max-width:650px; }
+    .actions { display:flex; gap:13px; flex-wrap:wrap; margin-top:30px; }
+    .btn { padding:11px 18px; border-radius:12px; border:1px solid var(--line); font-weight:700; font-size:.92rem; }
+    .btn.primary { background:linear-gradient(100deg,#8877ef,#4cbccc); color:#07101d; border:0; }
+    .hero-card { border:1px solid var(--line); background:linear-gradient(145deg,rgba(20,32,54,.96),rgba(12,20,35,.88)); padding:28px; border-radius:24px; box-shadow:0 25px 80px rgba(0,0,0,.22); }
+    .avatar { width:64px; height:64px; border-radius:18px; display:grid; place-items:center; background:linear-gradient(135deg,#8877ef,#4cbccc); color:#07101d; font-weight:900; font-size:1.35rem; }
+    .hero-card h3 { margin:18px 0 4px; font-size:1.15rem; }
+    .hero-card p { color:var(--muted); margin:0; font-size:.92rem; }
+    .mini-tags, .tags { display:flex; flex-wrap:wrap; gap:9px; margin-top:18px; }
+    .tag { color:#d6ddf0; background:rgba(155,140,255,.10); border:1px solid rgba(155,140,255,.20); padding:6px 10px; border-radius:999px; font-size:.78rem; }
+    section { padding:64px 0; border-top:1px solid var(--line); }
+    .section-head { margin-bottom:28px; }
+    .section-head .eyebrow { margin-bottom:8px; }
+    h2 { margin:0; font-size:clamp(1.8rem,4vw,2.6rem); letter-spacing:-.045em; }
+    .section-copy { color:var(--muted); max-width:720px; margin-top:12px; }
+    .grid { display:grid; grid-template-columns:repeat(3,1fr); gap:17px; }
+    .card { background:linear-gradient(150deg,var(--panel),rgba(13,22,38,.95)); border:1px solid var(--line); padding:23px; border-radius:18px; }
+    .card .number { color:var(--cyan); font-size:.78rem; font-weight:800; letter-spacing:.1em; }
+    .card h3 { margin:10px 0 8px; font-size:1.12rem; }
+    .card p { color:var(--muted); font-size:.92rem; margin:0; }
+    .textlink { display:inline-flex; margin-top:18px; color:#c4baff; font-weight:750; font-size:.88rem; }
+    .skills { display:flex; flex-wrap:wrap; gap:12px; }
+    .skill { padding:12px 16px; border-radius:12px; background:var(--panel); border:1px solid var(--line); color:#dbe4f6; }
+    .goal { background:linear-gradient(120deg,rgba(135,119,239,.14),rgba(76,188,204,.08)); border:1px solid var(--line); border-radius:22px; padding:28px; }
+    .contact-grid { display:flex; flex-wrap:wrap; gap:12px; margin-top:20px; }
+    footer { padding:30px 0 45px; color:var(--muted); font-size:.85rem; }
+    @media (max-width:800px) { .hero { grid-template-columns:1fr; padding:76px 0 60px; gap:28px; } .grid { grid-template-columns:1fr; } .navlinks { gap:12px; font-size:.82rem; } }
+    @media (max-width:520px) { .wrap { width:min(100% - 28px,var(--max)); } nav { align-items:flex-start; padding:16px 0; flex-direction:column; } .navlinks { flex-wrap:wrap; } .hero { padding-top:58px; } }
+  </style>
+</head>
+<body>
+  <header>
+    <nav class="wrap">
+      <a class="brand" href="#home">shreesha<span>.</span></a>
+      <div class="navlinks">
+        <a href="#about">About</a><a href="#projects">Projects</a><a href="#skills">Skills</a><a href="#contact">Contact</a>
+      </div>
+    </nav>
+  </header>
+
+  <main>
+    <div class="wrap hero" id="home">
+      <div>
+        <div class="eyebrow">Computer Science &amp; Engineering · REVA University</div>
+        <h1>Hi, I'm Shreesha.<br><span class="gradient">I build and learn.</span></h1>
+        <p class="intro">I'm a third-semester B.Tech Computer Science and Engineering student interested in programming, problem-solving, and building practical software skills through consistent practice.</p>
+        <div class="actions">
+          <a class="btn primary" href="#projects">Explore my work ↗</a>
+          <a class="btn" href="https://github.com/shreeshaachar" target="_blank" rel="noopener">GitHub profile</a>
+        </div>
+      </div>
+      <aside class="hero-card">
+        <div class="avatar">SA</div>
+        <h3>Shreesha N Achar</h3>
+        <p>B.Tech CSE · Semester III</p>
+        <div class="mini-tags"><span class="tag">C / C++</span><span class="tag">Java</span><span class="tag">DSA</span><span class="tag">GitHub</span></div>
+      </aside>
+    </div>
+
+    <section id="about">
+      <div class="wrap">
+        <div class="section-head"><div class="eyebrow">01 / About</div><h2>A little about me</h2></div>
+        <p class="section-copy">I'm studying Computer Science and Engineering at REVA University. I'm strengthening my programming fundamentals by solving coding problems, working on small projects, and learning how developers collaborate using version-control tools. I enjoy turning what I learn in class into practical work and documenting my progress along the way.</p>
+      </div>
+    </section>
+
+    <section id="projects">
+      <div class="wrap">
+        <div class="section-head"><div class="eyebrow">02 / Selected work</div><h2>Projects &amp; learning</h2><p class="section-copy">A few artifacts from my programming and development journey.</p></div>
+        <div class="grid">
+          <article class="card">
+            <div class="number">PROJECT 01</div><h3>Hello World · C</h3>
+            <p>A beginner C programming repository used to practise writing, compiling, and maintaining a simple program while learning GitHub basics.</p>
+            <a class="textlink" href="https://github.com/shreeshaachar/Hello-World" target="_blank" rel="noopener">View repository ↗</a>
+          </article>
+          <article class="card">
+            <div class="number">PROJECT 02</div><h3>Pair programming</h3>
+            <p>A collaborative programming activity with sid-dharth-04 using Visual Studio Code Live Share, introducing me to shared coding and collaboration workflows.</p>
+            <a class="textlink" href="https://github.com/shreeshaachar/Hello-World" target="_blank" rel="noopener">View project evidence ↗</a>
+          </article>
+          <article class="card">
+            <div class="number">PROJECT 03</div><h3>LeetCode solutions</h3>
+            <p>A repository for organising coding-practice solutions and improving programming fundamentals, logical thinking, and problem-solving skills.</p>
+            <a class="textlink" href="https://github.com/shreeshaachar/leetcode-solutions" target="_blank" rel="noopener">View repository ↗</a>
+          </article>
+        </div>
+      </div>
+    </section>
+
+    <section id="skills">
+      <div class="wrap">
+        <div class="section-head"><div class="eyebrow">03 / Toolkit</div><h2>Skills I'm building</h2></div>
+        <div class="skills">
+          <span class="skill">C Programming</span><span class="skill">C++</span><span class="skill">Java fundamentals</span>
+          <span class="skill">Data Structures &amp; Algorithms</span><span class="skill">Problem Solving</span>
+          <span class="skill">Git &amp; GitHub</span><span class="skill">Visual Studio Code</span><span class="skill">Live Share</span>
+        </div>
+      </div>
+    </section>
+
+    <section id="goal">
+      <div class="wrap">
+        <div class="goal">
+          <div class="eyebrow">04 / What's next</div><h2>Learning with purpose.</h2>
+          <p class="section-copy">My current goal is to strengthen my Data Structures and Algorithms skills, build practical projects, and prepare for future software-development internship opportunities. I'm focused on steady progress, hands-on learning, and becoming a more confident developer.</p>
+        </div>
+      </div>
+    </section>
+
+    <section id="contact">
+      <div class="wrap">
+        <div class="section-head"><div class="eyebrow">05 / Find me online</div><h2>Let's connect</h2><p class="section-copy">Explore my coding work and follow my learning journey.</p></div>
+        <div class="contact-grid">
+          <a class="btn primary" href="https://github.com/shreeshaachar" target="_blank" rel="noopener">GitHub ↗</a>
+          <!-- REPLACE LINKEDIN_URL with your actual LinkedIn profile URL -->
+          <a class="btn" href="LINKEDIN_URL" target="_blank" rel="noopener">LinkedIn ↗</a>
+          <!-- REPLACE HACKERRANK_URL with your actual HackerRank profile URL -->
+          <a class="btn" href="HACKERRANK_URL" target="_blank" rel="noopener">HackerRank ↗</a>
+        </div>
+      </div>
+    </section>
+  </main>
+  <footer><div class="wrap">© 2026 Shreesha N Achar · Built as a learning portfolio.</div></footer>
+</body>
+</html>
